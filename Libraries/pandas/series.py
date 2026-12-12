@@ -1,29 +1,27 @@
 import pandas as pd
 import numpy as np
 
-data = {
-    "ID": [101, 102, 103],
-    "Salary": [25000, 35000, 45000],
-    "Experience": [1, 3, 5],
-    "Performance": [65, 78, 92]
-}
+series = pd.Series([10,20,30,40])
 
+print(series)
+print(series.values)
+print(series.dtypes)
+print(series.index)
 
-df = pd.DataFrame(data)
+marks = pd.Series([85, 92, 78], index=["Maths", "Python", "DBMS"])
+print(marks["Maths"])
+print(marks["Python"])
+print(marks["DBMS"])
+print(marks[["Maths", "Python"]])
 
-print(df)
-print(df.values)
-print(df.dtypes)
-print(df.index)
-print(df["ID"])
-print(df["Salary"])
-print(df["Experience"])
-print(df["Performance"])
-print(df[["Salary", "Performance"]])
+data = {"Maths":85, "Python":92, "DBMS":78}
+marks = pd.Series(data)
 
-print(pd.Series(data))
+print(marks.loc["Maths"])
+print(marks.iloc[0])
 
-print(np.sum(df["Salary"]))
-print(df.describe())
-print(df.head(1))
-print(df.tail(1))
+print(marks.mean())
+print(marks.describe())
+print(marks.max())
+print(marks.head(1))
+print(marks.tail(1))
