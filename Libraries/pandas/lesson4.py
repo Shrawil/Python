@@ -23,3 +23,21 @@ print(df.groupby("Dept").agg(
     oldest = ("Age", "max"),
     youngest = ("Age", "min"),
 ))
+
+# Transforming values with map and apply
+df["Team"] = df["Dept"].map({
+    "IT":"Tech",
+    "HR":"People",
+    "Finanace":"Money",
+})
+
+# Band
+def band(salary):
+    if salary >= 60000:
+        return "High"
+    elif salary >= 45000:
+        return "Mid"
+    else:
+        return "Low"
+        
+df["Band"] = df["Salary"].apply(band)
