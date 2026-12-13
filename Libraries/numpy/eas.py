@@ -15,7 +15,7 @@ data = np.array([
     [106, 40000, 4, 82],
     [107, 30000, 2, 70],
     [108, 55000, 6, 89]
-])
+], dtype=float)
 
 class BasicEAS:    
     # Calculate average employee salary.
@@ -102,7 +102,7 @@ class AdvancedEAS:
     def sort_by(self, n, rev=False):
         if rev: 
             return np.sort(data[:,n])[::-1]
-        return np.sort(data[:,n])
+        return np.argsort(data[:,n])
  
 class Reporting:
     # Display total employees.
